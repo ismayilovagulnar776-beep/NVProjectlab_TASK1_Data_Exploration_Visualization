@@ -157,6 +157,8 @@ The `Age`, `Fare`, `SibSp`, and `Parch` columns were checked with the IQR method
 There are 11 outliers in `Age`, 116 in `Fare`, 46 in `SibSp`, and 213 in `Parch`. The biggest differences are in `Fare`, where the highest value is about 512. `Parch` has many outliers because most of its values are 0.
 
 These values look real, so no data was removed.
+<img width="1190" height="390" alt="image" src="https://github.com/user-attachments/assets/88ddcd87-5498-449d-81f4-4b2b9c09471c" />
+
 
 ## EXPLORATORY DATA ANALYSIS (EDA)
 
