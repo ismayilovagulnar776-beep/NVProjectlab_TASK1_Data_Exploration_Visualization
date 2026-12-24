@@ -1,3 +1,9 @@
+# Titanic: Data Exploration & Visualization
+
+**NV ProjectLab | AI Engineer | Task 1**
+
+![Titanic Historical Photo](images/titanic.jpg)
+
 ## 1. Project Overview
 
 The Titanic dataset is a well-known dataset used for exploring passenger information and analyzing survival patterns.
