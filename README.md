@@ -140,3 +140,114 @@ The `Age`, `Fare`, `SibSp`, and `Parch` columns were checked with the IQR method
 There are 11 outliers in `Age`, 116 in `Fare`, 46 in `SibSp`, and 213 in `Parch`. The biggest differences are in `Fare`, where the highest value is about 512. `Parch` has many outliers because most of its values are 0.
 
 These values look real, so no data was removed.
+
+## EXPLORATORY DATA ANALYSIS (EDA)
+
+### Challenge 1: Did women survive more often than men?
+
+| Sex | Survival rate |
+|---|---|
+| Female | 74.2% |
+| Male | 18.9% |
+
+**Insight:** The survival rate of women was much higher than the survival rate of men. The difference is about 55 percentage points.
+
+### Challenge 2: Was passenger class related to survival?
+
+| Class | Survival rate |
+|---|---|
+| 1st | 63.0% |
+| 2nd | 47.3% |
+| 3rd | 24.2% |
+
+**Insight:** Passengers in higher classes had higher survival rates.
+
+### Challenge 3: What made a bigger difference, sex or class?
+
+| Class | Female | Male |
+|---|---|---|
+| 1st | 96.8% | 36.9% |
+| 2nd | 92.1% | 15.7% |
+| 3rd | 50.0% | 13.5% |
+
+**Insight:** Sex shows a bigger difference than class. Even women in 3rd class (50.0%) survived more often than men in 1st class (36.9%).
+
+### Challenge 4: Did children have a higher survival rate?
+
+| Group | Passengers | Survived | Survival rate |
+|---|---|---|---|
+| Children (under 18) | 113 | 61 | 54.0% |
+| Adults (18 and over) | 601 | 229 | 38.1% |
+
+**Insight:** Children had a higher survival rate than adults. 177 passengers with unknown age are not included.
+
+### Challenge 5: Was it an advantage to travel with family?
+
+| Family size | Survival rate |
+|---|---|
+| 1 (alone) | 30.4% |
+| 2 | 55.3% |
+| 3 | 57.8% |
+| 4 | 72.4% |
+| 5 | 20.0% |
+| 6 | 13.6% |
+| 7 | 33.3% |
+| 8 | 0.0% |
+| 11 | 0.0% |
+
+**Insight:** Passengers with small families (2 to 4 people) had higher survival rates than people who were alone or in large families. Large family groups have few passengers, so these results should be read carefully.
+### Challenge 6: Was fare related to survival?
+
+| Group | Passengers | Mean fare | Median fare |
+|---|---|---|---|
+| Did not survive | 549 | 22.12 | 10.50 |
+| Survived | 342 | 48.40 | 26.00 |
+
+**Insight:** Survivors usually had more expensive tickets. This may be connected to passenger class.
+
+### Challenge 7: Did survival differ by port of embarkation?
+
+| Port | Survival rate |
+|---|---|
+| Cherbourg (C) | 55.4% |
+| Queenstown (Q) | 39.0% |
+| Southampton (S) | 33.7% |
+
+**Insight:** Passengers from Cherbourg had the highest survival rate. This does not mean that the port itself affected survival. Passenger class may explain part of the difference.
+
+### Challenge 8: How was age related to passenger class?
+
+| Class | Mean age | Median age |
+|---|---|---|
+| 1st | 38.2 | 37 |
+| 2nd | 29.9 | 29 |
+| 3rd | 25.1 | 24 |
+
+**Insight:** Passengers in 1st class were older on average. Passengers with unknown age are not included.
+
+### Challenge 9: Who were the youngest and oldest passengers?
+
+| Passenger | Age | Class | Survived |
+|---|---|---|---|
+| Assad Alexander Thomas | 0.42 | 3rd | Yes |
+| Algernon Henry Wilson Barkworth | 80 | 1st | Yes |
+
+**Insight:** Both the youngest and the oldest passengers with a known age survived.
+
+### Challenge 10: Did passengers with the same ticket number have the same outcome?
+
+There are 134 ticket numbers shared by two or more passengers.
+
+| Outcome of the group | Number of tickets |
+|---|---|
+| All survived | 48 |
+| All died | 37 |
+| Mixed | 49 |
+
+**Insight:** In 85 of 134 groups (63.4%), all passengers had the same outcome. This suggests a connection, but it does not prove that sharing a ticket affected survival.
+## Data Visualization
+
+In this section, I use charts to present the analysis results.
+
+The visualizations help to understand survival patterns based on passenger gender, age, passenger class, ticket fare, family size, and embarkation port.
+
