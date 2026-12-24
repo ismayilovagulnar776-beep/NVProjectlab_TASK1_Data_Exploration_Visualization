@@ -2,7 +2,8 @@
 
 **NV ProjectLab | AI Engineer | Task 1**
 
-![Titanic Historical Photo](images/titanic.jpg)
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/60c5db34-3a2d-4cad-b527-4eb934d6ab0a" />
+
 
 ## 1. Project Overview
 
@@ -233,10 +234,25 @@ These values look real, so no data was removed.
 
 ### Challenge 9: Who were the youngest and oldest passengers?
 
-| Passenger | Age | Class | Survived |
-|---|---|---|---|
-| Assad Alexander Thomas | 0.42 | 3rd | Yes |
-| Algernon Henry Wilson Barkworth | 80 | 1st | Yes |
+### Youngest Passenger
+
+![Youngest Passenger](images/youngest_passenger.jpg)
+
+**Age:** 0.42 years (approximately 5 months)  
+**Name:** Assad Alexander Thomas  
+**Passenger Class:** 3rd Class  
+**Gender:** Male  
+**Survived:** Yes
+
+### Oldest Passenger
+
+![Oldest Passenger](images/oldest_passenger.jpg)
+
+**Age:** 80 years  
+**Name:** Algernon Henry Wilson Barkworth  
+**Passenger Class:** 1st Class  
+**Gender:** Male  
+**Survived:** Yes
 
 **Insight:** Both the youngest and the oldest passengers with a known age survived.
 
