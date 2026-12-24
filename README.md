@@ -4,6 +4,16 @@
 
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/60c5db34-3a2d-4cad-b527-4eb934d6ab0a" />
 
+## A Brief History of the Titanic
+
+The Titanic was a British passenger ship built in Belfast, Northern Ireland. At the time, it was one of the largest and most luxurious ships in the world.
+
+On April 10, 1912, the Titanic began its first voyage from Southampton, England, to New York City. However, during the journey, the ship hit an iceberg in the North Atlantic Ocean and sank on April 15, 1912.
+
+More than 1,500 people lost their lives, while around 700 people survived.
+
+The Titanic disaster became one of the most famous tragedies in maritime history. More than a century later, its story continues to attract worldwide attention.
+
 
 ## 1. Project Overview
 
