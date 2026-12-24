@@ -248,7 +248,8 @@ These values look real, so no data was removed.
 
 ### Youngest Passenger
 
-![Youngest Passenger](images/youngest_passenger.jpg)
+<img width="400" height="600" alt="image" src="https://github.com/user-attachments/assets/2bc112b7-327c-418b-baac-089f19f80807" />
+
 
 **Age:** 0.42 years (approximately 5 months)  
 **Name:** Assad Alexander Thomas  
@@ -258,7 +259,8 @@ These values look real, so no data was removed.
 
 ### Oldest Passenger
 
-![Oldest Passenger](images/oldest_passenger.jpg)
+<img width="449" height="561" alt="image" src="https://github.com/user-attachments/assets/6ff11892-2465-42e4-9fca-a43240888ae5" />
+
 
 **Age:** 80 years  
 **Name:** Algernon Henry Wilson Barkworth  
