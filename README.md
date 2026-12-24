@@ -126,8 +126,8 @@ The first check showed missing values in three columns: `Age`, `Cabin`, and `Emb
 ### Investigation and Decisions
 
 * **Embarked:** Two passengers (`PassengerId` 62 and 830) have no `Embarked` value. They have the same ticket number (113572), cabin number (B28), and fare (80.00). This suggests that they traveled together.
-  Historical passenger records show that Martha Stone boarded at Southampton. Amelie Icard was her personal maid and traveled with her. Therefore, both missing values were filled with `S` (Southampton).
-* **Age and Cabin:** Some of this information may exist in historical sources, but it is missing in this dataset. These missing values were kept, and no external data was added for these two columns.
+  Historical passenger records show that Martha Stone boarded at Southampton. Amelie Icard was her personal maid and traveled with her. This suggests that both passengers boarded at Southampton (`S`). The dataset values were not changed.
+* **Age and Cabin:** Some of this information may exist in historical sources, but it is missing in this dataset. These missing values were kept, and no external data was added for these two columns..
 
 ## Duplicate Records
 
@@ -286,6 +286,16 @@ There are 134 ticket numbers shared by two or more passengers.
 In this section, I use charts to present the analysis results.
 
 The visualizations help to understand survival patterns based on passenger gender, age, passenger class, ticket fare, family size, and embarkation port.
+![Survival by sex](reports/figures/output1.png)
+![Survival by class](reports/figures/output2.png)
+![Survival by class and sex](reports/figures/output3.png)
+![Children and adults](reports/figures/output4.png)
+![Survival by family size](reports/figures/output5.png)
+![Fare by survival](reports/figures/output6.png)
+![Survival by port](reports/figures/output7.png)
+![Age by class](reports/figures/output8.png)
+![Age distribution](reports/figures/output9.png)
+![Shared-ticket groups](reports/figures/output10.png)
 
 ## Key Findings & Insights
 
