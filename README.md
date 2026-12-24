@@ -22,7 +22,7 @@ In this project, I use Python to clean, analyze, and visualize the data.
 
 The main goal is to understand how passenger information is related to survival. I also look for interesting patterns and useful results in the dataset.
 
-The project explores different factors, such as age, gender, passenger class, and family size. It also looks at how these factors may affect survival. Passenger class (Pclass) is used to understand the passengers' social and economic background.
+The project explores different factors, such as age, gender, passenger class, and family size. It also looks at how these factors may be related to survival. Passenger class (Pclass) is used to understand the passengers' social and economic background.
 
 ## 2. Project Objectives
 
@@ -109,7 +109,7 @@ The results of this step will help guide the data cleaning process.
 
 ## Data Cleaning
 
-The dataset will be investigated for the following data quality issues:
+The dataset was checked for the following data quality issues:
 
 - Missing values
 - Duplicate records
