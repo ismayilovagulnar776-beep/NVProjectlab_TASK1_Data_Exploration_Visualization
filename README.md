@@ -287,3 +287,44 @@ In this section, I use charts to present the analysis results.
 
 The visualizations help to understand survival patterns based on passenger gender, age, passenger class, ticket fare, family size, and embarkation port.
 
+## Key Findings & Insights
+
+* Women had a much higher survival rate (74.2%) than men (18.9%).
+* Survival rates were higher in higher classes: 63.0% in 1st, 47.3% in 2nd, and 24.2% in 3rd class.
+* Sex showed a bigger difference than class. Women in 3rd class (50.0%) survived more often than men in 1st class (36.9%).
+* Children under 18 survived more often (54.0%) than adults (38.1%). Passengers with unknown age are not included.
+* Small families (2 to 4 people) had higher survival rates than solo passengers and large families.
+* In 85 of 134 shared-ticket groups (63.4%), all passengers had the same outcome.
+
+## Conclusion
+
+This project used data cleaning, exploratory analysis, and visualization to study the Titanic dataset. Sex, passenger class, age, and family size were all related to survival. These results show relationships, but they do not prove causes.
+
+## How to Run the Project
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/ismayilovagulnar776-beep/NVProjectlab_TASK1_Data_Exploration_Visualization.git
+```
+
+2. Install the required libraries:
+
+```bash
+cd NVProjectlab_TASK1_Data_Exploration_Visualization
+pip install -r requirements.txt
+```
+
+3. Open Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+4. Open `notebooks/Titanic_Data_Analysis.ipynb` and run the cells.
+
+## Author
+
+Gulnar Ismayilova
+NV ProjectLab, AI Engineer, Task 1
+
