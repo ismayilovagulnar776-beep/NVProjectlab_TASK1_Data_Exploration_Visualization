@@ -15,7 +15,7 @@ More than 1,500 people lost their lives, while around 700 people survived.
 The Titanic disaster became one of the most famous tragedies in maritime history. More than a century later, its story continues to attract worldwide attention.
 
 
-## Project Overview
+## 1.Project Overview
 
 The Titanic dataset is a well-known dataset used for exploring passenger information and analyzing survival patterns.
 In this project, I use Python to clean, analyze, and visualize the data.
@@ -24,7 +24,7 @@ The main goal is to understand how passenger information is related to survival.
 
 The project explores different factors, such as age, gender, passenger class, and family size. It also looks at how these factors may be related to survival. Passenger class (Pclass) is used to understand the passengers' social and economic background.
 
-## 1. Project Objectives
+## 2. Project Objectives
 
 * Understand the dataset and its columns.
 * Find and handle missing values and duplicate data.
@@ -32,7 +32,7 @@ The project explores different factors, such as age, gender, passenger class, an
 * Explore the relationship between passenger features and survival.
 * Find interesting patterns in the data.
 * Present the results using clear charts and simple explanations.
-## 2. Dataset Description
+## 3. Dataset Description
 
 **Dataset Name:** Titanic - Machine Learning from Disaster
 
@@ -61,17 +61,23 @@ The project explores different factors, such as age, gender, passenger class, an
 | Cabin | Cabin number |
 | Embarked | Port of embarkation |
 
-## Tools & Technologies
+## 4. Tools & Technologies
+The project was developed using the following tools and libraries:
 
-* Python
-* Jupyter Notebook
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Pytest
+- Python
+- Jupyter Notebook
+- Pandas 3.0.6
+- NumPy 2.5.4
+- Matplotlib 3.11.2
+- Seaborn 0.13.2
+- Pytest 9.2.0
+  
+To install all required libraries, run:
+```bash
+pip install -r requirements.txt
+```
 
-## Project Structure
+## 5. Project Structure
 
 ```text
 NVProjectlab_TASK1_Data_Exploration_Visualization/
@@ -112,7 +118,7 @@ NVProjectlab_TASK1_Data_Exploration_Visualization/
 ├── pytest.ini
 └── requirements.txt
 ```
-## 3. Data Understanding
+## 6. Data Understanding
 
 In this section, I explore the dataset to understand its structure and main characteristics.
 The following steps are included:
@@ -131,7 +137,7 @@ The following steps are included:
 
 The results of this step will help guide the data cleaning process.
 
-## Data Cleaning
+## 7. Data Cleaning
 
 The dataset was examined for potential data quality issues before conducting exploratory data analysis.
 
@@ -206,7 +212,7 @@ These observations were retained because extreme values may represent genuine pa
 <img width="1190" height="390" alt="image" src="https://github.com/user-attachments/assets/88ddcd87-5498-449d-81f4-4b2b9c09471c" />
 
 
-## 4. Exploratory Data Analysis (EDA)
+## 8. Exploratory Data Analysis (EDA)
 
 ### Challenge 1: Did women survive more often than men?
 
@@ -327,7 +333,7 @@ There are 134 ticket numbers shared by two or more passengers.
 | Mixed | 49 |
 
 **Insight:** In 85 of 134 groups (63.4%), all passengers had the same outcome. This suggests a connection, but it does not prove that sharing a ticket affected survival.
-## 5. Statistical Analysis
+## 9. Statistical Analysis
 
 In addition to the exploratory data analysis, this project includes reusable statistical functions. They are stored in `src/stats.py` and are imported into the Jupyter Notebook.
 
@@ -367,7 +373,7 @@ from src.stats import (
 
 Keeping these functions in a separate Python module makes the statistical calculations reusable and easier to test.
 
-## 6. Data Visualization
+## 10. Data Visualization
 
 In this section, I use charts to present the analysis results.
 
@@ -384,7 +390,7 @@ The visualizations help to understand survival patterns based on passenger gende
 ![Age distribution](reports/figures/output9.png)
 ![Shared-ticket groups](reports/figures/output10.png)
 
-## Key Findings & Insights
+## 11. Key Findings & Insights
 
 * Women had a much higher survival rate (74.2%) than men (18.9%).
 * Survival rates were higher in higher classes: 63.0% in 1st, 47.3% in 2nd, and 24.2% in 3rd class.
@@ -393,7 +399,7 @@ The visualizations help to understand survival patterns based on passenger gende
 * Small families (2 to 4 people) had higher survival rates than solo passengers and large families.
 * In 85 of 134 shared-ticket groups (63.4%), all passengers had the same outcome.
 
-## 7. Testing
+## 12. Testing
 
 This project uses **pytest** to test the statistical functions in `src/stats.py`.
 
@@ -443,11 +449,11 @@ The project includes a workflow in `.github/workflows/ci.yml`. GitHub Actions ca
 
 The local test result and the GitHub Actions workflow provide two ways to check the project: one on the local computer and one on GitHub.
 
-## 8. Conclusion
+## 13. Conclusion
 
 This project used data cleaning, exploratory analysis, and visualization to study the Titanic dataset. Sex, passenger class, age, and family size were all related to survival. These results show relationships, but they do not prove causes.
 
-## How to Run the Project
+## 14. How to Run the Project
 
 1. Clone the repository:
 
