@@ -14,6 +14,10 @@ More than 1,500 people lost their lives, while around 700 people survived.
 
 The Titanic disaster became one of the most famous tragedies in maritime history. More than a century later, its story continues to attract worldwide attention.
 
+**Sources:**
+- [NOAA – R.M.S. Titanic](https://noaa.gov/node/8383)
+- [Royal Museums Greenwich – RMS Titanic facts](https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts)
+- [World History Encyclopedia – RMS Titanic](https://www.worldhistory.org/RMS_Titanic/)
 
 ## 1.Project Overview
 
@@ -212,6 +216,15 @@ These observations were retained because extreme values may represent genuine pa
 <img width="1190" height="390" alt="image" src="https://github.com/user-attachments/assets/88ddcd87-5498-449d-81f4-4b2b9c09471c" />
 
 
+**Zero fare:** 15 passengers have a fare of 0. My research suggests they were not ordinary paying passengers:
+
+- 4 American Line employees travelling to New York ([source](https://www.encyclopedia-titanica.org/titanic-survivor/william-henry-tornquist.html))
+- 8 members of the Harland & Wolff guarantee group ([source](https://encyclopedia-titanica.org/titanic-guarantee-group/))
+- 3 people with complimentary tickets: Fry, Harrison and Reuchlin ([source](https://encyclopedia-titanica.org/community/posts/417685))
+
+The dataset itself does not explain the zero values, and some historical records differ, so I kept them unchanged.
+
+
 ## 8. Exploratory Data Analysis (EDA)
 
 ### Challenge 1: Did women survive more often than men?
@@ -343,7 +356,11 @@ After further historical research, Johan Svensson was identified as the oldest p
 **Gender:** Male  
 **Survived:** No
 
-
+**Sources:**
+- [Encyclopedia Titanica – Assad Alexander Thomas](https://encyclopedia-titanica.org/titanic-survivor/assad-alexander-thomas-tannous.html)
+- [Guinness World Records – Millvina Dean](https://www.guinnessworldrecords.com/news/2023/2/miraculous-story-of-the-youngest-titanic-survivor-millvina-dean-737507)
+- [Encyclopedia Titanica – Algernon Barkworth](https://www.encyclopedia-titanica.org/titanic-survivor/algernon-barkworth.html)
+- [Encyclopedia Titanica – Johan Svensson](https://www.encyclopedia-titanica.org/titanic-victim/johan-svensson.html)
 
 ### Challenge 10: Did passengers with the same ticket number have the same outcome?
 
