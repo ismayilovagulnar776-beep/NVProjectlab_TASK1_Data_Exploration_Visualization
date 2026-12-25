@@ -1,3 +1,4 @@
+```python
 """Automated tests for Titanic statistical functions."""
 
 import pandas as pd
@@ -20,21 +21,29 @@ def sample_data():
     })
 
 
+# Wilson confidence interval tests
+
 def test_wilson_interval_valid():
     lower, upper = wilson_confidence_interval(74, 100)
-    assert 0 <= lower < upper <= 1
+
+    assert lower == pytest.approx(0.6462901055, abs=1e-4)
+    assert upper == pytest.approx(0.8159530154, abs=1e-4)
 
 
 def test_wilson_interval_zero_successes():
     lower, upper = wilson_confidence_interval(0, 100)
+
     assert lower == 0
     assert upper > 0
+    assert upper < 1
 
 
 def test_wilson_interval_all_successes():
     lower, upper = wilson_confidence_interval(100, 100)
+
     assert lower < 1
     assert upper == pytest.approx(1.0)
+    assert lower > 0
 
 
 def test_wilson_interval_invalid_total():
@@ -63,16 +72,27 @@ def test_wilson_interval_invalid_type():
 
 
 def test_wilson_interval_custom_confidence():
-    lower, upper = wilson_confidence_interval(50, 100, confidence=0.90)
-    assert 0 <= lower < upper <= 1
+    lower, upper = wilson_confidence_interval(
+        50, 100, confidence=0.90
+    )
 
+    assert lower == pytest.approx(0.4188477961, abs=1e-4)
+    assert upper == pytest.approx(0.5811522039, abs=1e-4)
+
+
+# Overall survival rate tests
 
 def test_calculate_survival_rate(sample_data):
     result = calculate_survival_rate(sample_data)
+
     assert result["total_passengers"] == 6
     assert result["survivors"] == 3
     assert result["survival_rate"] == pytest.approx(0.5)
-    assert 0 <= result["ci_lower"] < result["ci_upper"] <= 1
+
+    expected_lower, expected_upper = wilson_confidence_interval(3, 6)
+
+    assert result["ci_lower"] == pytest.approx(expected_lower)
+    assert result["ci_upper"] == pytest.approx(expected_upper)
 
 
 def test_survival_rate_empty_data():
@@ -100,12 +120,29 @@ def test_survival_rate_wrong_input_type():
         calculate_survival_rate([1, 0, 1])
 
 
+# Group survival tests
+
 def test_calculate_group_survival(sample_data):
     result = calculate_group_survival(sample_data, "Pclass")
+
     assert len(result) == 3
     assert "survival_rate" in result.columns
     assert "ci_lower" in result.columns
     assert "ci_upper" in result.columns
+
+    result = result.set_index("group")
+
+    assert result.loc[1, "total_passengers"] == 2
+    assert result.loc[1, "survivors"] == 2
+    assert result.loc[1, "survival_rate"] == pytest.approx(1.0)
+
+    assert result.loc[2, "total_passengers"] == 2
+    assert result.loc[2, "survivors"] == 0
+    assert result.loc[2, "survival_rate"] == pytest.approx(0.0)
+
+    assert result.loc[3, "total_passengers"] == 2
+    assert result.loc[3, "survivors"] == 1
+    assert result.loc[3, "survival_rate"] == pytest.approx(0.5)
 
 
 def test_group_survival_missing_column(sample_data):
@@ -114,7 +151,11 @@ def test_group_survival_missing_column(sample_data):
 
 
 def test_group_survival_missing_values():
-    data = pd.DataFrame({"Sex": ["female", None], "Survived": [1, 0]})
+    data = pd.DataFrame({
+        "Sex": ["female", None],
+        "Survived": [1, 0]
+    })
+
     with pytest.raises(ValueError):
         calculate_group_survival(data, "Sex")
 
@@ -126,21 +167,36 @@ def test_group_survival_invalid_column_type(sample_data):
 
 def test_group_survival_empty_data():
     data = pd.DataFrame(columns=["Sex", "Survived"])
+
     with pytest.raises(ValueError):
         calculate_group_survival(data, "Sex")
 
 
+# Sex-based survival tests
+
 def test_calculate_sex_survival(sample_data):
     result = calculate_sex_survival(sample_data)
+
     assert len(result) == 2
+
     female = result[result["group"] == "female"].iloc[0]
     male = result[result["group"] == "male"].iloc[0]
+
+    assert female["total_passengers"] == 3
+    assert female["survivors"] == 2
     assert female["survival_rate"] == pytest.approx(2 / 3)
+
+    assert male["total_passengers"] == 3
+    assert male["survivors"] == 1
     assert male["survival_rate"] == pytest.approx(1 / 3)
 
 
 def test_sex_survival_invalid_group():
-    data = pd.DataFrame({"Sex": ["female", "unknown"], "Survived": [1, 0]})
+    data = pd.DataFrame({
+        "Sex": ["female", "unknown"],
+        "Survived": [1, 0]
+    })
+
     with pytest.raises(ValueError):
         calculate_sex_survival(data)
 
@@ -151,6 +207,11 @@ def test_sex_survival_missing_column():
 
 
 def test_sex_survival_missing_values():
-    data = pd.DataFrame({"Sex": ["female", None], "Survived": [1, 0]})
+    data = pd.DataFrame({
+        "Sex": ["female", None],
+        "Survived": [1, 0]
+    })
+
     with pytest.raises(ValueError):
         calculate_sex_survival(data)
+```
