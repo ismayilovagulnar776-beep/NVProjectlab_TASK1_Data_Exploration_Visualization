@@ -90,7 +90,14 @@ NVProjectlab_TASK1_Data_Exploration_Visualization/
 │   └── figures/
 │       ├── output1.png
 │       ├── output2.png
-│       └── ... output10.png
+│       ├── output3.png
+│       ├── output4.png
+│       ├── output5.png
+│       ├── output6.png
+│       ├── output7.png
+│       ├── output8.png
+│       ├── output9.png
+│       └── output10.png
 │
 ├── src/
 │   ├── __init__.py
@@ -102,6 +109,7 @@ NVProjectlab_TASK1_Data_Exploration_Visualization/
 │
 ├── .gitignore
 ├── README.md
+├── pytest.ini
 └── requirements.txt
 ```
 ## 3. Data Understanding
