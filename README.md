@@ -164,7 +164,7 @@ No other major formatting inconsistencies were identified.
 
 ## Outliers
 
-Potential outliers in the `Age`, `Fare`, `SibSp`, and `Parch` columns were identified using the Interquartile Range (IQR) method.
+Potential outliers in the `Age` and `Fare` columns were identified using the Interquartile Range (IQR) method.
 
 Values below `Q1 - 1.5 × IQR` or above `Q3 + 1.5 × IQR` were classified as potential outliers.
 
@@ -172,14 +172,12 @@ The analysis identified:
 
 - `Age`: 11 outliers
 - `Fare`: 116 outliers
-- `SibSp`: 46 outliers
-- `Parch`: 213 outliers
 
-The `Fare` column contains particularly high values, with the maximum fare being approximately 512. The `Parch` column also has many potential outliers because most passengers have a value of zero.
+Boxplots were created to visualize the potential outliers in both columns.
 
-These observations were retained because extreme values may represent genuine passenger characteristics rather than data entry errors.
+The `Fare` column contains particularly high values, with the maximum fare being approximately 512.
 
-No records were removed based on the IQR analysis.
+These observations were retained because extreme values may represent genuine passenger characteristics rather than data entry errors. No records were removed based on the IQR analysis.
 <img width="1190" height="390" alt="image" src="https://github.com/user-attachments/assets/88ddcd87-5498-449d-81f4-4b2b9c09471c" />
 
 
