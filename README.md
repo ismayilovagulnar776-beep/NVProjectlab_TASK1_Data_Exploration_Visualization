@@ -109,7 +109,9 @@ The results of this step will help guide the data cleaning process.
 
 ## Data Cleaning
 
-The dataset was checked for the following data quality issues:
+The dataset was examined for potential data quality issues before conducting exploratory data analysis.
+
+The following aspects were checked:
 
 - Missing values
 - Duplicate records
@@ -117,46 +119,67 @@ The dataset was checked for the following data quality issues:
 - Incorrect data types
 - Inconsistent data formats
 
-Cleaning strategies will be selected based on the characteristics of each variable.
+Each issue was evaluated based on the characteristics of the dataset. Data was modified only where necessary.
 
 ## Missing Values
 
-The first check showed missing values in three columns: `Age`, `Cabin`, and `Embarked`.
+The initial inspection identified missing values in three columns: `Age`, `Cabin`, and `Embarked`.
 
 ### Investigation and Decisions
 
-* **Embarked:** Two passengers (`PassengerId` 62 and 830) have no `Embarked` value. They have the same ticket number (113572), cabin number (B28), and fare (80.00). This suggests that they traveled together.
-  Historical passenger records show that Martha Stone boarded at Southampton. Amelie Icard was her personal maid and traveled with her. This suggests that both passengers boarded at Southampton (`S`). The dataset values were not changed.
-* **Age and Cabin:** Some of this information may exist in historical sources, but it is missing in this dataset. These missing values were kept, and no external data was added for these two columns..
+- **Embarked:** Two passengers (`PassengerId` 62 and 830) have missing values in the `Embarked` column. Both passengers share the same ticket number (`113572`), cabin (`B28`), and fare (`80.00`), suggesting that they may have traveled together. Historical passenger information indicates that both passengers boarded at Southampton (`S`). However, their original dataset values were left unchanged to preserve the source data.
+
+- **Age and Cabin:** Missing values were found in both columns. Since the available dataset does not provide sufficient information to reliably recover these values, they were retained without adding external information or removing passenger records.
+
+No rows were removed because of missing values.
 
 ## Duplicate Records
 
-The dataset was checked for repeated values in each column and for fully identical rows.
+The dataset was examined for repeated values within individual columns and fully duplicated rows.
 
 ### Observations
 
-* `Survived`, `Pclass`, `Sex`, and `Embarked` are categorical columns, so repeated values are normal. Some passengers also share a cabin.
-* Repeated values in `Age`, `SibSp`, `Parch`, and `Fare` are also expected.
-* Repeated `Ticket` numbers may show that some passengers traveled together, for example as family members or friends.
+- Repeated values in categorical columns such as `Survived`, `Pclass`, `Sex`, and `Embarked` are expected.
+- Repeated values in numerical columns such as `Age`, `SibSp`, `Parch`, and `Fare` are also normal.
+- Repeated `Ticket` numbers may indicate passengers who traveled together, such as family members or other groups.
+- Some passengers also share the same cabin.
 
 ### Decision
 
-Repeated values in a column do not mean that passenger records are duplicated. For this reason, no data was removed. Fully identical rows were also checked, and none were found.
+Repeated values within individual columns do not necessarily indicate duplicate passenger records.
+
+A separate check for fully duplicated rows found no duplicates. Therefore, no records were removed.
 
 ## Incorrect Data Types
 
-All column data types were checked and found to be suitable. No changes were needed.
+All column data types were inspected and found to be appropriate for their intended use. No data type conversions were necessary.
 
 ## Inconsistent Data Formats
 
-Text columns were checked for extra spaces and unexpected values. Two values in the `Name` column had extra spaces, and they were removed. No other major problems were found.
+Text columns were checked for unexpected values and leading or trailing whitespace.
+
+Two values in the `Name` column contained extra spaces. These were corrected using the `strip()` method.
+
+No other major formatting inconsistencies were identified.
+
 ## Outliers
 
-The `Age`, `Fare`, `SibSp`, and `Parch` columns were checked with the IQR method. Values below `Q1 - 1.5 × IQR` or above `Q3 + 1.5 × IQR` were counted as outliers.
+Potential outliers in the `Age`, `Fare`, `SibSp`, and `Parch` columns were identified using the Interquartile Range (IQR) method.
 
-There are 11 outliers in `Age`, 116 in `Fare`, 46 in `SibSp`, and 213 in `Parch`. The biggest differences are in `Fare`, where the highest value is about 512. `Parch` has many outliers because most of its values are 0.
+Values below `Q1 - 1.5 × IQR` or above `Q3 + 1.5 × IQR` were classified as potential outliers.
 
-These values look real, so no data was removed.
+The analysis identified:
+
+- `Age`: 11 outliers
+- `Fare`: 116 outliers
+- `SibSp`: 46 outliers
+- `Parch`: 213 outliers
+
+The `Fare` column contains particularly high values, with the maximum fare being approximately 512. The `Parch` column also has many potential outliers because most passengers have a value of zero.
+
+These observations were retained because extreme values may represent genuine passenger characteristics rather than data entry errors.
+
+No records were removed based on the IQR analysis.
 <img width="1190" height="390" alt="image" src="https://github.com/user-attachments/assets/88ddcd87-5498-449d-81f4-4b2b9c09471c" />
 
 
