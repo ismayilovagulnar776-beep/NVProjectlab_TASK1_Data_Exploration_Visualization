@@ -322,7 +322,6 @@ Although Assad Alexander Thomas was identified as the youngest passenger in the 
 **Gender:** Male  
 **Survived:** Yes
 
-**Insight:** Both the youngest and the oldest passengers with a known age survived.
 
 ### But... A Historical Data Discovery!
 After identifying Algernon Henry Wilson Barkworth as the oldest passenger in the dataset (80 years old), I decided to investigate this result further.
