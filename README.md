@@ -365,6 +365,7 @@ Keeping these functions in a separate Python module makes the statistical calcul
 In this section, I use charts to present the analysis results.
 
 The visualizations help to understand survival patterns based on passenger gender, age, passenger class, ticket fare, family size, and embarkation port.
+
 ![Survival by sex](reports/figures/output1.png)
 ![Survival by class](reports/figures/output2.png)
 ![Survival by class and sex](reports/figures/output3.png)
