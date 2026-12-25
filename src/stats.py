@@ -1,4 +1,3 @@
-
 """Statistical functions for Titanic survival analysis."""
 
 import math
