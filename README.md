@@ -427,11 +427,15 @@ The visualizations help to understand survival patterns based on passenger gende
 This project uses **pytest** to test the statistical functions in `src/stats.py`.
 
 The test file is `tests/test_stats.py`. It contains 24 tests that check:
-- Wilson confidence interval calculations, including edge cases and invalid inputs.
-- Overall survival rate calculations.
-- Group survival calculations.
-- Sex-based survival calculations.
-- Handling of empty data, missing columns, missing values, and invalid inputs.
+
+- Wilson confidence interval calculations using expected numerical values for both 95% and 90% confidence levels.
+- Edge cases, including zero successes and all successes.
+- Overall survival rate calculations, including passenger counts, survivor counts, survival rates, and confidence intervals.
+- Group survival calculations, including passenger counts and survival rates for each passenger class.
+- Sex-based survival calculations, including passenger counts and survival rates for female and male passengers.
+- Error handling for empty data, missing columns, missing values, invalid inputs, and incorrect data types.
+
+The tests include specific expected values to verify the accuracy of statistical calculations, rather than checking only whether the results fall within a valid range.
 
 ### Run the Tests Locally
 
@@ -463,8 +467,7 @@ pip install -r requirements.txt
 
 The screenshot below shows the test run from the project terminal. All 24 tests passed.
 
-<img width="1083" height="696" alt="image" src="https://github.com/user-attachments/assets/cbc06a96-5782-4884-a0f8-7299f06dc9ce" />
-
+<img width="1180" height="837" alt="image" src="https://github.com/user-attachments/assets/e5aa608d-22b2-40f7-ac59-d898fed3978c" />
 
 ### GitHub Actions
 
