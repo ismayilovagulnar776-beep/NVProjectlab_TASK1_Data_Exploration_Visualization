@@ -332,7 +332,10 @@ titanic.iloc[titanic['Age'].nlargest(5).index]
 The results showed that after Barkworth (80), the next oldest passenger was Johan Svensson (74).
 After further historical research, Johan Svensson was identified as the oldest passenger among these records, at 74 years old.
 **Key Finding:** This investigation revealed a historical age discrepancy in the Titanic dataset. Barkworth's age appears to have been incorrectly recorded, demonstrating why data analysis should go beyond simply accepting dataset values and should include validation against reliable historical sources.
-<img width="92" height="92" alt="image" src="https://github.com/user-attachments/assets/e37787a7-506d-4f56-a991-c19175e88295" />
+
+<img width="473" height="648" alt="image" src="https://github.com/user-attachments/assets/8e1a0959-48a3-446b-803c-068f162ff0c5" />
+
+
 **Age:** 74 years  
 **Name:** Johan Svensson  
 **Passenger Class:** 3rd Class  
