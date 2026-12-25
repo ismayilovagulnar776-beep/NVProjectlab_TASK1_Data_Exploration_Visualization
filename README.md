@@ -15,7 +15,7 @@ More than 1,500 people lost their lives, while around 700 people survived.
 The Titanic disaster became one of the most famous tragedies in maritime history. More than a century later, its story continues to attract worldwide attention.
 
 
-## 1. Project Overview
+## Project Overview
 
 The Titanic dataset is a well-known dataset used for exploring passenger information and analyzing survival patterns.
 In this project, I use Python to clean, analyze, and visualize the data.
@@ -24,7 +24,7 @@ The main goal is to understand how passenger information is related to survival.
 
 The project explores different factors, such as age, gender, passenger class, and family size. It also looks at how these factors may be related to survival. Passenger class (Pclass) is used to understand the passengers' social and economic background.
 
-## 2. Project Objectives
+## 1. Project Objectives
 
 * Understand the dataset and its columns.
 * Find and handle missing values and duplicate data.
@@ -32,7 +32,7 @@ The project explores different factors, such as age, gender, passenger class, an
 * Explore the relationship between passenger features and survival.
 * Find interesting patterns in the data.
 * Present the results using clear charts and simple explanations.
-## 3. Dataset Description
+## 2. Dataset Description
 
 **Dataset Name:** Titanic - Machine Learning from Disaster
 
@@ -69,26 +69,42 @@ The project explores different factors, such as age, gender, passenger class, an
 * NumPy
 * Matplotlib
 * Seaborn
+* Pytest
 
 ## Project Structure
 
 ```text
 NVProjectlab_TASK1_Data_Exploration_Visualization/
 │
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
 ├── data/
 │   └── titanic.csv
 │
-├── notebooks/
+├── notebook/
 │   └── Titanic_Data_Analysis.ipynb
 │
 ├── reports/
 │   └── figures/
+│       ├── output1.png
+│       ├── output2.png
+│       └── ... output10.png
 │
+├── src/
+│   ├── __init__.py
+│   └── stats.py
+│
+├── tests/
+│   ├── __init__.py
+│   └── test_stats.py
+│
+├── .gitignore
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
-## 4. Data Understanding
+## 3. Data Understanding
 
 In this section, I explore the dataset to understand its structure and main characteristics.
 The following steps are included:
@@ -183,7 +199,7 @@ These observations were retained because extreme values may represent genuine pa
 <img width="1190" height="390" alt="image" src="https://github.com/user-attachments/assets/88ddcd87-5498-449d-81f4-4b2b9c09471c" />
 
 
-## EXPLORATORY DATA ANALYSIS (EDA)
+## 4. Exploratory Data Analysis (EDA)
 
 ### Challenge 1: Did women survive more often than men?
 
@@ -304,7 +320,47 @@ There are 134 ticket numbers shared by two or more passengers.
 | Mixed | 49 |
 
 **Insight:** In 85 of 134 groups (63.4%), all passengers had the same outcome. This suggests a connection, but it does not prove that sharing a ticket affected survival.
-## Data Visualization
+## 5. Statistical Analysis
+
+In addition to the exploratory data analysis, this project includes reusable statistical functions. They are stored in `src/stats.py` and are imported into the Jupyter Notebook.
+
+### Overall Survival Rate
+
+The `calculate_survival_rate()` function calculates:
+- The total number of passengers.
+- The number of passengers who survived.
+- The overall survival rate.
+
+### 95% Wilson Confidence Interval
+
+The `wilson_confidence_interval()` function calculates a 95% Wilson confidence interval for a survival proportion.
+
+A confidence interval gives a range of values that helps describe the uncertainty around an estimated survival rate. The Wilson method is suitable for proportions, including small samples and rates close to 0% or 100%.
+
+### Group Survival Analysis
+
+The `calculate_group_survival()` function calculates survival rates for groups in a selected column. It also returns a Wilson confidence interval for each group. This can be used to compare categories such as passenger class.
+
+### Sex-Based Survival Analysis
+
+The `calculate_sex_survival()` function compares survival rates for female and male passengers and provides confidence intervals for the groups.
+
+### Statistical Functions
+
+The following functions are available in `src/stats.py`:
+
+```python
+from src.stats import (
+    wilson_confidence_interval,
+    calculate_survival_rate,
+    calculate_group_survival,
+    calculate_sex_survival
+)
+```
+
+Keeping these functions in a separate Python module makes the statistical calculations reusable and easier to test.
+
+## 6. Data Visualization
 
 In this section, I use charts to present the analysis results.
 
@@ -329,7 +385,56 @@ The visualizations help to understand survival patterns based on passenger gende
 * Small families (2 to 4 people) had higher survival rates than solo passengers and large families.
 * In 85 of 134 shared-ticket groups (63.4%), all passengers had the same outcome.
 
-## Conclusion
+## 7. Testing
+
+This project uses **pytest** to test the statistical functions in `src/stats.py`.
+
+The test file is `tests/test_stats.py`. It contains 24 tests that check:
+- Wilson confidence interval calculations, including edge cases and invalid inputs.
+- Overall survival rate calculations.
+- Group survival calculations.
+- Sex-based survival calculations.
+- Handling of empty data, missing columns, missing values, and invalid inputs.
+
+### Run the Tests Locally
+
+Open a terminal in the main project folder and install the packages:
+
+```bash
+pip install pytest pandas
+```
+
+Then run:
+
+```bash
+python -m pytest -v
+```
+
+The successful local test run should show:
+
+```text
+24 passed
+```
+
+You can also install all project dependencies with:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Local Test Result
+
+The screenshot below shows the test run from the project terminal. All 24 tests passed.
+
+![Pytest terminal result: 24 passed](reports/figures/pytest-results.png)
+
+### GitHub Actions
+
+The project includes a workflow in `.github/workflows/ci.yml`. GitHub Actions can run the pytest test suite automatically when code is pushed or a pull request is opened. This helps check that the statistical functions continue to work after changes.
+
+The local test result and the GitHub Actions workflow provide two ways to check the project: one on the local computer and one on GitHub.
+
+## 8. Conclusion
 
 This project used data cleaning, exploratory analysis, and visualization to study the Titanic dataset. Sex, passenger class, age, and family size were all related to survival. These results show relationships, but they do not prove causes.
 
@@ -354,7 +459,13 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-4. Open `notebooks/Titanic_Data_Analysis.ipynb` and run the cells.
+4. Open `notebook/Titanic_Data_Analysis.ipynb` and run the cells.
+
+5. Run the statistical tests:
+
+   ```bash
+   python -m pytest -v
+   ```
 
 ## Author
 
