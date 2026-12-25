@@ -322,6 +322,25 @@ These observations were retained because extreme values may represent genuine pa
 
 **Insight:** Both the youngest and the oldest passengers with a known age survived.
 
+### But... A Historical Data Discovery!
+After identifying Algernon Henry Wilson Barkworth as the oldest passenger in the dataset (80 years old), I decided to investigate this result further.
+Historical research revealed an interesting discrepancy: Barkworth was actually 47 years old at the time of the Titanic disaster in 1912. The age of 80 recorded in the dataset refers to his age at death in 1945, not his age during the voyage.
+To investigate further, I used the following code to examine the five oldest passengers recorded in the dataset:
+```python
+titanic.iloc[titanic['Age'].nlargest(5).index]
+```
+The results showed that after Barkworth (80), the next oldest passenger was Johan Svensson (74).
+After further historical research, Johan Svensson was identified as the oldest passenger among these records, at 74 years old.
+**Key Finding:** This investigation revealed a historical age discrepancy in the Titanic dataset. Barkworth's age appears to have been incorrectly recorded, demonstrating why data analysis should go beyond simply accepting dataset values and should include validation against reliable historical sources.
+<img width="92" height="92" alt="image" src="https://github.com/user-attachments/assets/e37787a7-506d-4f56-a991-c19175e88295" />
+**Age:** 74 years  
+**Name:** Johan Svensson  
+**Passenger Class:** 3rd Class  
+**Gender:** Male  
+**Survived:** No
+
+
+
 ### Challenge 10: Did passengers with the same ticket number have the same outcome?
 
 There are 134 ticket numbers shared by two or more passengers.
