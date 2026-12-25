@@ -309,6 +309,8 @@ These observations were retained because extreme values may represent genuine pa
 **Gender:** Male  
 **Survived:** Yes
 
+Although Assad Alexander Thomas was identified as the youngest passenger in the dataset (approximately 5 months old), historical records show that Millvina Dean was the youngest passenger aboard the Titanic. She was only about 2 months old during the voyage. However, she is not included in the dataset used in this analysis.
+
 ### Oldest Passenger
 
 <img width="449" height="561" alt="image" src="https://github.com/user-attachments/assets/6ff11892-2465-42e4-9fca-a43240888ae5" />
