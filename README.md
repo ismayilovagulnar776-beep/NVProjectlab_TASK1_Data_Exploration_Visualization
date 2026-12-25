@@ -427,7 +427,8 @@ pip install -r requirements.txt
 
 The screenshot below shows the test run from the project terminal. All 24 tests passed.
 
-![Pytest terminal result: 24 passed](reports/figures/pytest-results.png)
+<img width="1083" height="696" alt="image" src="https://github.com/user-attachments/assets/cbc06a96-5782-4884-a0f8-7299f06dc9ce" />
+
 
 ### GitHub Actions
 
