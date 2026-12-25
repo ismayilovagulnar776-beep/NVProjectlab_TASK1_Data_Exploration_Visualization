@@ -64,14 +64,14 @@ The project explores different factors, such as age, gender, passenger class, an
 ## 4. Tools & Technologies
 The project was developed using the following tools and libraries:
 
-- Python
-- Jupyter Notebook
+- Python 3.12
+- Jupyter Notebook 1.1.1
 - Pandas 3.0.6
 - NumPy 2.5.4
 - Matplotlib 3.11.2
 - Seaborn 0.13.2
 - Pytest 9.2.0
-  
+
 To install all required libraries, run:
 ```bash
 pip install -r requirements.txt
