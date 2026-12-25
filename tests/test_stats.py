@@ -1,4 +1,3 @@
-```python
 """Automated tests for Titanic statistical functions."""
 
 import pandas as pd
@@ -239,4 +238,4 @@ def test_sex_survival_missing_values():
 
     with pytest.raises(ValueError):
         calculate_sex_survival(data)
-```
+        
