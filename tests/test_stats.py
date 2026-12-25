@@ -1,4 +1,3 @@
-```python
 """Automated tests for Titanic statistical functions."""
 
 import pandas as pd
